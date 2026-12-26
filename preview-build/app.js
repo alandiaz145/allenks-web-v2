@@ -2,6 +2,111 @@
   "use strict";
   const data = window.ALLENKS_CONTENT;
   if (window.ALLENKS_CATALOG_READY) await window.ALLENKS_CATALOG_READY;
+
+  // Reviewed editions. Keep public URLs and R2 download counters intact.
+  const covers = new Map([
+    ["damnation", ["art-damnation", "ALLEN KS - DAMNATION"]],
+    ["corruption", ["art-corruption", "ALLEN KS - CORRUPTION"]],
+    ["soul-mission", ["art-soul-mission", "ALLEN KS - SOUL MISSION"]],
+    ["gods-messenger", ["art-gods-messenger", "ALLEN KS - GODS MESSENGER"]],
+    ["alternative-ending", ["art-alternative-ending", "ALLEN KS - ALTERNATIVE ENDING"]],
+    ["buho", ["art-buho", "ALLEN KS - B.U.H.O"]],
+    ["back-strong", ["art-back-strong", "ALLEN KS - BACK STRONG"]],
+    ["blaze-it-up", ["art-blaze-it-up", "ALLEN KS - BLAZE IT UP"]],
+    ["legendary-remix", ["art-legendary-remix", "ALLEN KS, BREXI - LEGENDARY (Remix)"]],
+    ["dubstep-wacho", ["art-dubstep-wacho", "DUBSSIVE ft. ALLEN KS - DUBSTEP WACHO!"]],
+    ["dubstep-wacho-vip", ["art-dubstep-wacho-vip", "DUBSSIVE ft. ALLEN KS - DUBSTEP WACHO! (VIP)"]],
+    ["dubstep-wacho-vip-version", ["art-dubstep-wacho-vip-version", "DUBSSIVE ft. ALLEN KS - DUBSTEP WACHO! (FLUSH VIP VERSION)"]],
+    ["dont-come-out-the-house", ["art-dont-come-out-the-house", "Metro Boomin, 21 Savage - Don't Come Out The House (ALLEN KS Remix)"]],
+    ["r2-way-of-chaos-vip-remix-contest-14vz7ya", ["art-way-of-chaos-vip-remix-contest-14vz7ya", "ALLEN KS - WAY OF CHAOS VIP [REMIX CONTEST]"]],
+    ["r2-b-u-h-o-allen-ks-remix-1dq6zx", ["art-buho", "ALLEN KS - B.U.H.O (ALLEN KS Remix)"]],
+    ["r2-desde-cero-is-niko-remix-1q35e0t", ["art-desde-cero-is-niko-remix-1q35e0t", "ALLEN KS - Desde Cero (isNiko03 Remix)"]],
+    ["break-it-down", ["art-break-it-down", "ALLEN KS - BREAK IT DOWN"]],
+    ["bring-it", ["art-bring-it", "ALLEN KS - BRING IT"]],
+    ["bust-it", ["art-bust-it", "ALLEN KS - BUST IT"]],
+    ["check-this-out", ["art-check-this-out", "ALLEN KS - CHECK THIS OUT!"]],
+    ["conqueror", ["art-conqueror", "ALLEN KS - CONQUEROR"]],
+    ["go-down", ["art-go-down", "ALLEN KS - GO DOWN"]],
+    ["r2-way-of-chaos-c4vtac", ["art-way-of-chaos-c4vtac", "ALLEN KS - WAY OF CHAOS"]],
+    ["r2-what-the-fxck-xc5qsn", ["art-what-the-fxck-xc5qsn", "ALLEN KS - WHAT THE FXCK"]],
+    ["r2-drop-the-bass-1jxkcah", ["art-drop-the-bass-1jxkcah", "ALLEN KS - DROP THE BASS"]],
+    ["r2-fallout-1pl3nin", ["art-fallout-1pl3nin", "ALLEN KS - FALLOUT (ft. Hellboy)"]],
+    ["r2-joy-dubz-15rz92p", ["art-joy-dubz-15rz92p", "ALLEN KS - JOY DUBZ"]],
+    ["r2-killstreak-16kr3ki", ["art-killstreak-16kr3ki", "ALLEN KS - KILLSTREAK"]],
+    ["r2-let-it-out-1uiuo3m", ["art-let-it-out-1uiuo3m", "ALLEN KS - LET IT OUT"]],
+    ["r2-play-no-games-102t1i2", ["art-play-no-games-102t1i2", "ALLEN KS - PLAY NO GAMES"]],
+    ["r2-proyectil-uc75z", ["art-proyectil-uc75z", "ALLEN KS - PROYECTIL"]],
+    ["r2-riddim-riot-17izl2f", ["art-riddim-riot-17izl2f", "ALLEN KS - RIDDIM RIOT"]],
+    ["r2-the-immortals-wuxe91", ["art-the-immortals-wuxe91", "ALLEN KS - THE IMMORTALS"]],
+    ["r2-warrior-of-god-1w3aqx5", ["art-warrior-of-god-1w3aqx5", "ALLEN KS - WARRIOR OF GOD"]],
+    ["r2-way-of-chaos-part-1-1lty25j", ["art-way-of-chaos-part-1-1lty25j", "ALLEN KS - WAY OF CHAOS (Part 1)"]],
+    ["r2-who-s-back-wvlmjk", ["art-who-s-back-wvlmjk", "ALLEN KS - WHO'S BACK"]],
+    ["r2-wipeout-remastered-h2ure2", ["art-wipeout-remastered-h2ure2", "ALLEN KS - WIPEOUT (REMASTERED)"]],
+    ["r2-yoink-tw0ihc", ["art-yoink-tw0ihc", "ALLEN KS - YOINK"]],
+    ["r2-allen-ks-skrillex-supersonic-remix-993wdv", ["art-allen-ks-skrillex-supersonic-remix-993wdv", "Skrillex - Supersonic (ALLEN KS Remix)"]],
+    ["r2-allen-ks-virtual-riot-pray-for-riddim-remix-1q06w1h", ["art-allen-ks-virtual-riot-pray-for-riddim-remix-1q06w1h", "Virtual Riot - Pray For Riddim (ALLEN KS Remix)"]],
+    ["r2-bring-it-full-1xlwr1o", ["art-bring-it", "ALLEN KS - BRING IT (FULL)"]],
+    ["r2-deadly-stomp-9tunh", ["art-deadly-stomp-9tunh", "ALLEN KS - DEADLY STOMP"]],
+    ["r2-dubssive-ft-allen-dubstep-wacho-flush-vip-version-1lys2r9", ["art-dubstep-wacho-vip-version", "DUBSSIVE ft. ALLEN KS - DUBSTEP WACHO! (FLUSH VIP VERSION)"]],
+    ["r2-look-at-me-now-1j5kii7", ["art-look-at-me-now-1j5kii7", "ALLEN KS - LOOK AT ME NOW"]],
+    ["r2-malevo-allen-ego-killer-1py3b76", ["art-malevo-allen-ego-killer-1py3b76", "MALEVO, ALLEN KS - EGO KILLER"]],
+    ["r2-malevo-insomnia-allen-ks-remix-h0iqxa", ["art-malevo-insomnia-allen-ks-remix-h0iqxa", "MALEVO - INSOMNIA (ALLEN KS Remix)"]],
+    ["r2-mega-crunch-ztger4", ["art-mega-crunch-ztger4", "ALLEN KS - MEGA CRUNCH"]],
+    ["r2-rynome-king-ghidorah-allen-ks-remix-lpih7d", ["art-rynome-king-ghidorah-allen-ks-remix-lpih7d", "RYNOME - KING GHIDORAH (ALLEN KS Remix)"]],
+    ["r2-shock-damage-1iyctly", ["art-shock-damage-1iyctly", "ALLEN KS - SHOCK DAMAGE"]],
+    ["r2-way-of-chaos-vip-12jdsdz", ["art-way-of-chaos-vip-12jdsdz", "ALLEN KS - WAY OF CHAOS (VIP)"]],
+    ["r2-way-of-chaos-part-2-1p2qej0", ["art-way-of-chaos-part-2-1p2qej0", "ALLEN KS - WAY OF CHAOS (Part 2)"]],
+    ["r2-from-pieces-1wbp6s0", ["art-from-pieces-1wbp6s0", "ALLEN KS - from PIECES"]],
+    ["crossroads", ["art-crossroads", "ALLEN KS - CROSSROADS"]],
+    ["bass-so-heavy", ["art-bass-so-heavy", "ALLEN KS - BASS SO HEAVY"]],
+    ["getting-started", ["art-getting-started", "ALLEN KS - GETTING STARTED"]],
+    ["oso-basta", ["art-oso-basta", "ALLEN KS - OSO BASTA!"]],
+    ["co-creator", ["art-co-creator", "ALLEN KS - CO-CREATOR"]],
+    ["out-space", ["art-out-space", "ALLEN KS - OUT SPACE"]],
+    ["chaos-sorcerer", ["art-chaos-sorcerer", "ALLEN KS - CHAOS SORCERER"]],
+  ]);
+  const localAudio = [
+    ["crossroads", "CROSSROADS", "3:20"],
+    ["bass-so-heavy", "BASS SO HEAVY", "2:45"],
+    ["getting-started", "GETTING STARTED", "3:35"],
+    ["oso-basta", "OSO BASTA!", "2:33"],
+    ["co-creator", "CO-CREATOR", "2:19"],
+    ["out-space", "OUT SPACE", "1:45"],
+    ["chaos-sorcerer", "CHAOS SORCERER", "3:08"],
+    ["buho", "B.U.H.O", "1:51"],
+    ["dubstep-wacho-vip", "DUBSTEP WACHO! (VIP)", "2:48"],
+    ["dont-come-out-the-house", "DON'T COME OUT THE HOUSE", "2:27"],
+  ];
+  for (const [id, title, durationLabel] of localAudio) {
+    let track = data.tracks.find(t => t.id === id);
+    if (!track) {
+      track = {id, title, theme: "lime", salesEnabled: false};
+      data.tracks.push(track);
+    }
+    const audio = "/assets/" + encodeURIComponent(covers.get(id)[1] + ".mp3");
+    Object.assign(track, {audio, download: audio, durationLabel, filesPending: false});
+  }
+  for (const track of data.tracks) {
+    const entry = covers.get(track.id);
+    if (!entry) continue;
+    const [file, name] = entry;
+    track.artwork = "/assets/" + file + ".webp";
+    track.thumbnail = "/" + file + "-sm.webp";
+    track.fileLabel = name;
+  }
+  // The two older FLUSH links refer to files already listed under their full names.
+  // Both URLs stay valid, but only one card per recording is shown.
+  for (const [id, otherId] of [
+    ["dubstep-wacho-riddim", "r2-dubssive-ft-allen-dubstep-wacho-hi-i-m-flush-riddim-remix-z3is20"],
+    ["dubstep-wacho-vip-version", "r2-dubssive-ft-allen-dubstep-wacho-flush-vip-version-1lys2r9"]
+  ]) {
+    const track = data.tracks.find(t => t.id === id);
+    const other = data.tracks.find(t => t.id === otherId);
+    if (!track || !other?.audio || (track.audio && track.audio !== other.audio)) continue;
+    track.audio = other.audio;
+    other.hideDuplicate = true;
+  }
+  const fileLabel = track => track.fileLabel || ("ALLEN KS - " + track.title);
   const app = document.querySelector("#app");
   const audio = new window.PreciseAudio(document.querySelector("#audio-engine"));
   const toast = document.querySelector("#toast");
@@ -84,7 +189,7 @@
     }
     return true;
   }
-  const catalogueTracks = () => orderTracks(data.tracks.filter(t => t.category !== "collaboration" && matchesSearch(t)));
+  const catalogueTracks = () => orderTracks(data.tracks.filter(t => !t.hideDuplicate && t.category !== "collaboration" && matchesSearch(t)));
   const compactTitle = track => {
     const name = String(track.title || "").trim();
     const remix = name.match(/^.+?[-–]\s*(.+?)\s*\((?:ALLEN\s*KS\s*)?REMIX\)$/i);
@@ -93,7 +198,7 @@
     return name;
   };
   function collaborationTracks() {
-    const tracks = data.tracks.filter(t => t.category === "collaboration");
+    const tracks = data.tracks.filter(t => !t.hideDuplicate && t.category === "collaboration");
     return orderTracks(tracks.filter(t => {
       if (!matchesSearch(t)) return false;
       if (collabFilter === "all") return true;
@@ -178,7 +283,7 @@
   }
   function artwork(track, kind = "") {
     return track.artwork
-      ? `<div class="release-cover ${kind}">${asset(track.artwork, `release-image ${kind === "detail-art" ? "detail-priority" : ""}`, `Portada de ${track.title}`)}</div>`
+      ? `<div class="release-cover ${kind}">${asset(kind === "detail-art" ? track.artwork : (track.thumbnail || track.artwork), `release-image ${kind === "detail-art" ? "detail-priority" : ""}`, `Portada de ${track.title}`)}</div>`
       : `<div class="release-cover ${kind} cover-${track.theme}" role="img" aria-label="Espacio para portada original de ${track.title}">
           <span class="cover-melt one"></span><span class="cover-melt two"></span><span class="cover-melt three"></span>
         </div>`;
@@ -407,8 +512,8 @@
              ${track.audio ? `<button type="button" class="track-detail-play pill-btn play-btn" data-play="${requestedTrackIndex}" aria-label="Reproducir ${track.title}">${icon("play",15)} ESCUCHAR ESTE TEMA</button>` : ""}
             ${track.versionType && !/por confirmar|por clasificar/.test(track.versionType) ? `<p class="catalog-review-tag">${track.versionType}</p>` : ""}
             <div class="download-options" id="descargas">
-              ${track.download ? `<a class="download-option available" href="${track.download}" download="ALLEN KS - ${track.title}.mp3"><span><strong>${icon("download", 20)} DESCARGAR MP3</strong><small>Archivo de audio</small></span><b>GRATIS</b></a>` : `<span class="download-option unavailable"><span><strong>SOLO REPRODUCCIÓN</strong><small>Descarga no habilitada para esta versión</small></span><b>ESCUCHÁ ONLINE</b></span>`}
-              ${track.artwork ? `<a class="download-option available" href="${track.artwork}" download="ALLEN KS - ${track.title} - Artwork"><span><strong>${icon("download", 20)} DESCARGAR ARTWORK</strong><small>Portada oficial</small></span><b>GRATIS</b></a>` : `<span class="download-option unavailable"><span><strong>DESCARGAR ARTWORK</strong><small>Portada oficial pendiente de cargar</small></span><b>PRONTO</b></span>`}
+              ${track.download ? `<a class="download-option available" href="${track.download}" download="${fileLabel(track)}.mp3"><span><strong>${icon("download", 20)} DESCARGAR MP3</strong><small>Archivo de audio</small></span><b>GRATIS</b></a>` : `<span class="download-option unavailable"><span><strong>SOLO REPRODUCCIÓN</strong><small>Descarga no habilitada para esta versión</small></span><b>ESCUCHÁ ONLINE</b></span>`}
+              ${track.artwork ? `<a class="download-option available" href="${track.artwork}" download="${fileLabel(track)} - Portada${track.thumbnail ? ".webp" : ""}"><span><strong>${icon("download", 20)} DESCARGAR ARTWORK</strong><small>Portada oficial</small></span><b>GRATIS</b></a>` : `<span class="download-option unavailable"><span><strong>DESCARGAR ARTWORK</strong><small>Portada oficial pendiente de cargar</small></span><b>PRONTO</b></span>`}
               ${track.salesEnabled===false ? `<span class="download-option unavailable"><span><strong>STEMS Y PROYECTO FLP</strong><small>Disponibilidad y archivos pendientes de confirmar</small></span><b>PRONTO</b></span>` : `<a class="download-option purchase" href="${whatsappLink(track,"STEMS")}" target="_blank" rel="noopener noreferrer"><span><strong>COMPRAR STEMS ${icon("arrow", 19)}</strong><small>Consulta por WhatsApp para esta canción</small></span><b>US$9.99</b></a>
               <a class="download-option purchase" href="${whatsappLink(track,"FLP")}" target="_blank" rel="noopener noreferrer"><span><strong>COMPRAR PROYECTO FLP ${icon("arrow", 19)}</strong><small>Consulta por WhatsApp para esta canción</small></span><b>US$9.99</b></a>`}
             </div>
